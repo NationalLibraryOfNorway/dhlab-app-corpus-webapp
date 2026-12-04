@@ -43,7 +43,7 @@
 
     <div class="grid-column">
         <label for="words-or-phrases-input">Ord eller fraser i teksten:
-            <span class="fas fa-question-circle help-icon" title="Søketreff er uavhengig av stor og liten bokstav.&#10;Du kan søke trunkert med ''.''&#10;For eksempel vil 'demokrat' returnere tekster som inneholder demokrati og demokratisk blant andre treff."></span>
+            <span class="fas fa-question-circle help-icon" title="Søketreff er uavhengig av stor og liten bokstav.&#10;Du kan søke trunkert med asterisk-symbolet *&#10;For eksempel vil demokrat* returnere tekster som inneholder demokrati og demokratisk blant andre treff."></span>
         </label>
         <input type="text" id="words-or-phrases-input" name="words_or_phrases" />
     </div>
@@ -56,12 +56,16 @@
     </div>
 
     <div class="grid-column small-field">
-        <label for="from-year-input">Fra år:</label>
+        <label for="from-year-input">Fra år:
+            <span class="fas fa-question-circle help-icon" title="Feltet fungerer inkluderende. Det vil si at 2020 gir resultater fra og med 2020."></span>
+        </label>
         <input id="from-year-input" type="number" name="from_year" />
     </div>
 
     <div class="grid-column small-field">
-        <label for="to-year-input">Til år:</label>
+        <label for="to-year-input">Til år:
+            <span class="fas fa-question-circle help-icon" title="Feltet fungerer ekskluderende. Det vil si at 2025 gir resultater til og med 2024."></span>
+        </label>
         <input id="to-year-input" type="number" name="to_year" />
     </div>
 
