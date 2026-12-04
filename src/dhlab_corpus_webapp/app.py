@@ -1,6 +1,7 @@
 import base64
 import io
 import json
+import traceback
 from pathlib import Path
 from typing import NotRequired, TypedDict
 
@@ -358,14 +359,19 @@ def create_app() -> Flask:
     def explore_corpus() -> str:
         exploration_method = request.form.get("exploration-method")
 
-        if exploration_method == "table":
-            return render_corpus_table_for_request(request)
-        elif exploration_method == "collocations":
-            return render_collocations_for_request(request)
-        elif exploration_method == "concordance":
-            return render_concordances_for_request(request)
-        else:
-            return flask.Response(f"Invalid exploration method: {exploration_method}", status=400)
+        try:
+            if exploration_method == "table":
+                return render_corpus_table_for_request(request)
+            elif exploration_method == "collocations":
+                return render_collocations_for_request(request)
+            elif exploration_method == "concordance":
+                return render_concordances_for_request(request)
+            else:
+                return flask.Response(f"Invalid exploration method: {exploration_method}", status=400)
+        except Exception:
+            return render_template(
+                "outputs/error.html", search_input=dict(request.form), traceback=traceback.format_exc()
+            )
 
     return app
 
