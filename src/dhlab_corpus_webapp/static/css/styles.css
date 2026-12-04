@@ -272,3 +272,8 @@ dd {
   margin: 0;
   grid-column: 2/6
 }
+
+.error pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
